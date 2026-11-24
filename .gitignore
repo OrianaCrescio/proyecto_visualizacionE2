@@ -18,6 +18,7 @@ procesamiento/originales/geo-chile/
 __pycache__/
 .ipynb_checkpoints/
 .vscode/
+certificados-locales/
 
 data/
 !docs/evidencia/**/pagina/data/

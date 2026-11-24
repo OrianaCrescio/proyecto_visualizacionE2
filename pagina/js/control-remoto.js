@@ -23,6 +23,16 @@
         estado.classList.toggle("error", error);
     }
 
+    function mostrarEstadoArduino(mensaje) {
+        const conectado = SalaLEDs.estaConectado();
+        mostrarEstado(
+            conectado
+                ? `${mensaje} · Arduino conectado`
+                : `${mensaje} · conecta el Arduino una vez desde esta pantalla`,
+            !conectado
+        );
+    }
+
     function agregarOpciones(select, opciones, textoInicial) {
         select.replaceChildren(new Option(textoInicial, ""));
         opciones.forEach(valor => select.add(new Option(valor, valor)));
@@ -95,7 +105,7 @@
         try {
             const resultado = await enviosPendientes;
             revision = Math.max(revision, resultado.revision);
-            mostrarEstado(`Conectado · sala ${sala} · selección sincronizada`);
+            mostrarEstadoArduino(`Conectado · sala ${sala} · selección sincronizada`);
         } catch (error) {
             enviosPendientes = Promise.resolve();
             if (!sinServidor) mostrarEstado(`No se pudo sincronizar: ${error.message}`, true);
@@ -111,7 +121,7 @@
             if (resultado.revision > revision) {
                 revision = resultado.revision;
                 aplicarSeleccion(resultado.selection);
-                mostrarEstado(`Conectado · sala ${sala} · selección recibida`);
+                mostrarEstadoArduino(`Conectado · sala ${sala} · selección recibida`);
             }
         } catch (error) {
             mostrarEstado(`Sin conexión con la sala: ${error.message}`, true);
@@ -123,7 +133,7 @@
             const respuesta = await fetch("/api/info", { cache: "no-store" });
             if (!respuesta.ok) throw new Error(`El servidor respondió ${respuesta.status}.`);
             const servidor = await respuesta.json();
-            const url = `http://${servidor.ip}:${servidor.port}/pagina/?room=${encodeURIComponent(sala)}`;
+            const url = `${servidor.scheme}://${servidor.ip}:${servidor.port}/pagina/lector.html?room=${encodeURIComponent(sala)}`;
 
             if (typeof QRCode === "undefined") {
                 throw new Error("No se pudo cargar la biblioteca para generar el QR.");
@@ -134,7 +144,7 @@
                 height: 144,
                 correctLevel: QRCode.CorrectLevel.M
             });
-            ayudaQr.textContent = "Escanea el código desde la misma red Wi‑Fi. La selección del teléfono cambiará esta pantalla.";
+            ayudaQr.textContent = "Abre el lector de marcadores desde la misma red Wi‑Fi. La selección cambiará esta pantalla.";
         } catch (error) {
             sinServidor = true;
             document.querySelector(".qr-panel").style.display = "none";

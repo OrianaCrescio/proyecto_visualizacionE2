@@ -114,7 +114,14 @@ const Carreras = (() => {
 
     function dibujar(contenedor, filas, { clickable = false } = {}) {
 
-        const height = margin.top + filas.length * alturaFila + margin.bottom;
+        const esCarreraSeleccionada = d => !clickable
+            && carreraSeleccionada
+            && carreraSeleccionada.nombre === d.nombre
+            && carreraSeleccionada.area === areaAbierta;
+        const altoFila = d => esCarreraSeleccionada(d) ? alturaFila + 20 : alturaFila;
+        const altoBarra = d => esCarreraSeleccionada(d) ? alturaFila + 10 : alturaFila - 12;
+        const y = i => margin.top + d3.sum(filas.slice(0, i), altoFila);
+        const height = margin.top + d3.sum(filas, altoFila) + margin.bottom;
 
         let svg = contenedor.select("svg");
 
@@ -177,8 +184,7 @@ const Carreras = (() => {
         svg.select(".parity-halo").raise();
         svg.select(".parity-line").raise();
 
-        const y = i => margin.top + i * alturaFila;
-        const barH = alturaFila - 12;
+        const yBarra = d => (altoFila(d) - altoBarra(d)) / 2;
         const split = d => x(1 - d.actual.propMujeres);
 
         const g = svg.select(".filas")
@@ -211,12 +217,12 @@ const Carreras = (() => {
 
         g.select(".hit")
             .attr("x", 0).attr("y", 0)
-            .attr("width", width).attr("height", alturaFila)
+            .attr("width", width).attr("height", altoFila)
             .attr("fill", "transparent");
 
         g.select(".nombre")
             .attr("x", margin.left - 12)
-            .attr("y", barH / 2 + 6)
+            .attr("y", d => altoFila(d) / 2)
             .attr("text-anchor", "end")
             .attr("dominant-baseline", "middle")
             .each(function (d) {
@@ -237,29 +243,33 @@ const Carreras = (() => {
             });
 
         g.select(".seg-hombres")
-            .attr("y", 6).attr("height", barH).attr("rx", 3)
+            .attr("rx", 3)
             .attr("fill", COLOR_HOMBRES)
             .attr("x", x(0))
             .transition().duration(300)
+            .attr("y", yBarra)
+            .attr("height", altoBarra)
             .attr("width", d => Math.max(0, split(d) - x(0) - GAP / 2));
 
         g.select(".seg-mujeres")
-            .attr("y", 6).attr("height", barH).attr("rx", 3)
+            .attr("rx", 3)
             .attr("fill", COLOR_MUJERES)
             .transition().duration(300)
+            .attr("y", yBarra)
+            .attr("height", altoBarra)
             .attr("x", d => split(d) + GAP / 2)
             .attr("width", d => Math.max(0, x(1) - split(d) - GAP / 2));
 
         g.select(".valor-h")
             .attr("x", x(0) + 8)
-            .attr("y", barH / 2 + 6)
+            .attr("y", d => altoFila(d) / 2)
             .attr("dominant-baseline", "middle")
             .text(d => fmtPct(1 - d.actual.propMujeres))
             .style("display", d => split(d) - x(0) < 36 ? "none" : null);
 
         g.select(".valor-m")
             .attr("x", x(1) - 8)
-            .attr("y", barH / 2 + 6)
+            .attr("y", d => altoFila(d) / 2)
             .attr("text-anchor", "end")
             .attr("dominant-baseline", "middle")
             .text(d => fmtPct(d.actual.propMujeres))
@@ -269,16 +279,17 @@ const Carreras = (() => {
         // 2007 y la del año elegido. Queda dentro del segmento del grupo que ganó terreno.
         const splitBase = d => d.base ? x(1 - d.base.propMujeres) : split(d);
         g.select(".cambio")
-            .attr("y", 6).attr("height", barH)
             .attr("fill", `url(#achurado-${contenedor.attr("id")})`)
             .style("display", d => d.base && anioActual !== ANIO_BASE ? null : "none")
             .transition().duration(300)
+            .attr("y", yBarra)
+            .attr("height", altoBarra)
             .attr("x", d => Math.min(split(d), splitBase(d)))
             .attr("width", d => Math.abs(split(d) - splitBase(d)));
 
         g.select(".total")
             .attr("x", x(1) + 12)
-            .attr("y", barH / 2 + 6)
+            .attr("y", d => altoFila(d) / 2)
             .attr("dominant-baseline", "middle")
             .text(d => fmtMiles(d.actual.total));
 
