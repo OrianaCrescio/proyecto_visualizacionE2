@@ -6,12 +6,12 @@
 - **Integrantes:** Antonia Ramos · Oriana Crescio · Florencia Godoy
 - **GitHub Pages:** https://orianacrescio.github.io/proyecto_visualizacionE2/
 - **Repositorio:** https://github.com/OrianaCrescio/proyecto_visualizacionE2
-- **Video final (V4):** [pendiente: link de YouTube de la E2]
+- **Video final (V4):** [Ver en YouTube](https://youtu.be/y-Pe2T_EVhU)
 
 > YouTube redujo la definición de los videos. Para verlos con mayor nitidez, recomendamos usar las
 > copias originales incluidas en el repositorio: [V1](evidencia/V1/V1_balanza_servomotor.mp4) ·
-> [V2](evidencia/V2/V2_sala_de_clases_leds.mp4) · [V3](evidencia/V3/V3_sala_leds_pagina_conectada.mp4) ·
-> V4 (pendiente). Son los mismos videos.
+> [V2](evidencia/V2/V2_sala_de_clases_leds.mp4) · [V3](evidencia/V3/V3_sala_leds_pagina_conectada.mp4). V4
+> está disponible en YouTube; no tiene copia local porque el archivo es demasiado pesado para Git.
 
 > La página publicada en GitHub Pages es estática: se puede navegar y conectar el Arduino por USB desde
 > Chrome, pero no sincroniza la selección con un teléfono. Esa parte necesita `servidor.py` corriendo en el
@@ -225,8 +225,8 @@ El detalle de fuentes y variables está en [`investigacion.md`](investigacion.md
 
 | Campo | |
 |---|---|
-| **Versión / fecha** | V4 · [pendiente] |
-| **Commit / tag** | [pendiente] |
+| **Versión / fecha** | V4 · 24/11/2026 |
+| **Commit / tag** | tag `v4` (commit `5e6dbda`) |
 | **Evidencia** | [Video en YouTube](https://youtu.be/y-Pe2T_EVhU) (sin copia local: el archivo es demasiado pesado para Git) |
 
 **Qué cambia respecto a V3** (plan decidido en R3; falta construirlo)
