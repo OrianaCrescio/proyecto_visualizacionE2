@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6f4c9b">
+    <title>Lector de carreras · Matrícula en Educación Superior</title>
+    <link rel="stylesheet" href="css/lector.css">
+</head>
+<body>
+    <main>
+        <header>
+            <p class="etiqueta">Control remoto</p>
+            <h1>Elige una carrera</h1>
+            <p>Enfoca un marcador ArUco 4×4. La selección se actualizará en la pantalla principal.</p>
+        </header>
+
+        <section class="lector" aria-label="Lector de marcadores ArUco">
+            <video id="camara" autoplay muted playsinline aria-label="Vista de la cámara"></video>
+            <p id="estado" role="status" aria-live="polite">Pulsa «Activar cámara» para comenzar.</p>
+            <p id="seleccion" aria-live="polite"></p>
+            <div class="acciones">
+                <button id="iniciar" type="button">Activar cámara</button>
+                <button id="detener" type="button" disabled>Detener</button>
+            </div>
+        </section>
+
+        <p class="nota">Mantén el marcador dentro del encuadre. Al retirarlo, el lector queda listo para el siguiente.</p>
+        <a id="volver" href="./">Abrir controles manuales</a>
+    </main>
+    <canvas id="captura" hidden></canvas>
+    <script src="js/lector-arucos.js"></script>
+</body>
+</html>
