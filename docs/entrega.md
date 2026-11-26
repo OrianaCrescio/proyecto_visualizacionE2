@@ -283,26 +283,6 @@ rompía al animar la línea de tiempo. El código ArUco en la pizarra responde a
 físico en la maqueta. No incorporamos un rediseño del sonido ni cambiamos la animación de espera;
 el detalle está en `ronda_1.md`.
 
----|---|---|---|---|
-| 1 | 17 al 20/11/2026 | V3 | 3: Pablo Huidobro (universitario, otra carrera), Carolina Pérez (carrera humanista), Alonso García (ingeniería) | [ronda_1.md](evaluacion_usuarios/ronda_1.md) |
-
-**Ronda 1 (V3).** Thinking aloud de unos 10 minutos con la sala y la página, sin explicar nada. Hallazgos:
-- **Color:** nadie lo entendió sin leyenda. «¿Morado es… más gente?» (U1, 02:30), «¿El amarillo son puestos
-  vacíos y el morado ocupados?» (U2, 00:45).
-- **Contexto:** U1 pensó que era la asistencia (01:00). U2: «Si miro solo la maqueta no tengo idea de qué
-  carrera ni qué año está mostrando» (07:30).
-- **Interacción:** los tres esperaban que el Play moviera las luces. U1 no se atrevió a tocar las sillas
-  («parece frágil», 04:30) y U3 buscó cómo cambiar el año desde la maqueta (03:30).
-- **Sonido:** ninguno lo entendió sin la nota de la página. U3 dedujo que el tono sube con más mujeres
-  recién al barrer los años rápido (05:00).
-- **Lo que funcionó:** la sala se leyó como sala de clases en segundos y la cantidad se estimó bien: «tres
-  cuartos de la sala» (U2, 04:30), 6 de 30 igual a 20 % (U3, 02:40).
-
-**Efecto (V3 → V4):** la leyenda, la pizarra con el nombre y el Play conectado a los LED vienen de esta
-ronda y de R3, que lo pidió antes. El código ArUco viene de U3 y de R3. No incorporamos un rediseño del
-sonido ni cambiamos la animación de espera: priorizamos la legibilidad de la sala y la interacción con el
-tiempo. El detalle está en `ronda_1.md`.
-
 ---
 
 ## 11. Feedback al otro grupo (R2)
