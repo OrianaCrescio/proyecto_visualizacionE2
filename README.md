@@ -1,12 +1,14 @@
 # Proyecto Visualizacion
 
-Proyecto grupal IIC2026 — Visualización de Información · Entrega 1: visualización interactiva y sonora.
+Proyecto grupal IIC2026 — Visualización de Información · Entrega 2: la visualización pasa al mundo físico (sala de cartón con LED, lector ArUco y sonido).
 Integrantes: Antonia Ramos · Oriana Crescio · Florencia Godoy
 
 **Acceso:**
 Para acceder a la visualización en la web: https://orianacrescio.github.io/proyecto_visualizacionE2/
 
 **Documento de entrega:** [`docs/entrega.md`](docs/entrega.md)
+
+**Video final (V4):** https://youtu.be/y-Pe2T_EVhU · los videos de las cuatro versiones están en [`docs/evidencia/V4/README.md`](docs/evidencia/V4/README.md)
 
 **Tema:**
 Matrícula en Educación Superior en Chile por sexo, carrera y área del conocimiento (2007-2026)
@@ -36,6 +38,10 @@ pagina/                            ← TODO lo que carga la página web
     ├── matricula_genero_region.csv
     ├── carreras_pregrado.csv
     └── regiones.geojson           mapa de las 16 regiones
+
+servidor.py                        servidor local: sincroniza el teléfono y detecta los ArUco
+arduino/                           sketches (SalaLEDs es el de la sala; Infovis, el de la balanza de V1)
+tests/                             pruebas del servidor y del detector ArUco
 
 docs/                              ← documentos del proyecto
 ├── entrega.md                     documento de entrega (V1→R1→V2→R2→V3→R3→V4)

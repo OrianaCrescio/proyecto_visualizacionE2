@@ -10,8 +10,9 @@
 
 > YouTube redujo la definición de los videos. Para verlos con mayor nitidez, recomendamos usar las
 > copias originales incluidas en el repositorio: [V1](evidencia/V1/V1_balanza_servomotor.mp4) ·
-> [V2](evidencia/V2/V2_sala_de_clases_leds.mp4) · [V3](evidencia/V3/V3_sala_leds_pagina_conectada.mp4). V4
-> está disponible en YouTube; no tiene copia local porque el archivo es demasiado pesado para Git.
+> [V2](evidencia/V2/V2_sala_de_clases_leds.mp4) · [V3](evidencia/V3/V3_sala_leds_pagina_conectada.mp4).
+> El video de V4 pesaba demasiado para Git y está solo en YouTube. Los enlaces de las cuatro versiones
+> están juntos en [`evidencia/V4/README.md`](evidencia/V4/README.md).
 
 > La página publicada en GitHub Pages es estática: se puede navegar y conectar el Arduino por USB desde
 > Chrome, pero no sincroniza la selección con un teléfono. Esa parte necesita `servidor.py` corriendo en el
@@ -33,22 +34,33 @@ En la Entrega 2 el mismo mensaje se puede ver sin leer un gráfico: una sala de 
 Al elegir una región, un área o una carrera en la página, tantas sillas como corresponda al porcentaje de
 mujeres se ponen moradas y el resto queda amarillo.
 
-### 2.2 Origen y procesamiento de los datos
+### 2.2 Propósito de la fisicalización
 
-- **Regiones:** serie de matrícula por sexo y región, 1984–2025, de la Biblioteca del Congreso Nacional
-  (SIIT, estadísticas territoriales). `procesar_regiones.py` la convierte en `matricula_genero_region.csv`.
-  El mapa sale de los mapas vectoriales de la BCN (comunas), agrupados en regiones con
-  `generar_mapa_regiones.py`.
-- **Carreras y áreas:** microdatos de matrícula del Centro de Estudios MINEDUC, 2007–2026, un registro por
-  estudiante. Usamos sexo (`gen_alu`), área del conocimiento y carrera genérica, solo pregrado.
-  `procesar_carreras.py` los agrega y `resumir_carreras.py` deja `carreras_pregrado.csv`, que es lo que
-  carga la página. Los totales por sexo calzan con los de la serie de la BCN (por ejemplo 2015: 592.698
+En pantalla el porcentaje de mujeres es una barra o un número, y para ver la segregación hay que comparar
+muchas barras. En la sala el porcentaje se cuenta: son 30 sillas y cada una vale 3,3 puntos. Educación
+(75 %) y Tecnología (21 %) se distinguen como un bloque morado grande o uno chico, sin leer ejes. La sala,
+además, es el lugar donde ocurre lo que mide la visualización: quién se sienta a estudiar. En la ronda con
+usuarios, Carolina dijo «se nota altiro que somos como tres cuartos de la sala» y Alonso leyó 6 de 30 como
+20 % de inmediato.
+
+La interacción tangible hace que elegir una carrera sea un gesto con un objeto: se pone la pizarra de una
+carrera frente al teléfono y la sala cambia. El sonido (el tono cambia con la proporción al recorrer los
+años) acompaña la exploración en la página. Ninguno de los tres usuarios lo entendió sin la nota, y solo
+uno dedujo qué codificaba al barrer la serie rápido: de momento ayuda, pero no comunica solo.
+
+### 2.3 Procesamiento de los datos
+
+- **Regiones:** serie de matrícula por sexo y región, 1984–2025, de la Biblioteca del Congreso Nacional.
+  `procesar_regiones.py` la deja en `matricula_genero_region.csv`. El mapa viene de los vectoriales de la
+  BCN, agrupados en regiones con `generar_mapa_regiones.py`.
+- **Carreras y áreas:** microdatos del Centro de Estudios MINEDUC, 2007–2026, solo pregrado. Se agregan con
+  `procesar_carreras.py` y `resumir_carreras.py`. Los totales calzan con la serie de la BCN (2015: 592.698
   hombres y 640.345 mujeres en ambas).
-- **Proporción:** mujeres / (hombres + mujeres) de lo que esté seleccionado. En la maqueta se redondea al
-  entero más cercano de 30 sillas, y solo se muestran 0 o 30 sillas moradas si la proporción es exactamente
-  0 o 1. Así una carrera con 99 % de mujeres no se ve igual que una con 100 %.
-
-El detalle de fuentes y variables está en [`investigacion.md`](investigacion.md).
+- **Ajuste para la sala:** mujeres / (hombres + mujeres) de la selección, redondeado a la silla más cercana
+  de 30. Solo se muestran 0 o 30 moradas si la proporción es exactamente 0 o 1.
+- **Ajuste para los ArUco:** se eligieron 5 carreras (IDs 0 a 4): Electricidad y Prevención de Riesgos
+  (Tecnología), Obstetricia (Salud), Filosofía (Humanidades) y Párvulos (Educación). Fuentes y variables
+  completas en [`investigacion.md`](investigacion.md).
 
 ---
 
@@ -83,22 +95,18 @@ El detalle de fuentes y variables está en [`investigacion.md`](investigacion.md
 
 ## 4. R1 · Revisión con el equipo docente
 
-- **Fecha:** [03/11/2026]
-- **Qué se discutió:** cuatro preguntas sobre el prototipo físico.
-  1. Cuál es la verdadera diferencia entre la visualización y lo que estamos fisicalizando.
-  2. Qué queremos representar que se pueda percibir sin una pantalla.
-  3. Pensar en algo que le agregue significado físico.
-  4. Cómo mide la balanza, por qué y para qué.
-- **Qué adoptamos:** cambiar de balanza a sala de clases. Nuestras respuestas a las preguntas:
-  - La balanza solo repetía en un ángulo lo que la pantalla ya muestra con más precisión. Nadie puede leer
-    un porcentaje en 20° de inclinación, y no teníamos cómo justificar qué significaba ese ángulo
-    (pregunta 4). En la sala cada silla es una persona y se pueden contar.
-  - Lo que se percibe sin pantalla es una cantidad: cuántas de 30 sillas están en morado, y si son más, menos
-    o la mitad.
-  - El significado físico viene del lugar. Una sala de clases es donde ocurre lo que mide la visualización,
-    quién se sienta ahí, y los colores de cada silla son los mismos de la página.
-- **Qué dejamos en evaluación:** [completar si en la reunión quedó algo abierto]
-- **Cómo se ve en V2:** la balanza desaparece y aparece la sala con sillas y LEDs.
+- **Fecha:** 03/11/2026
+- **Qué se discutió:** cuatro preguntas sobre la balanza. Qué diferencia hay entre la visualización y lo
+  que fisicalizamos, qué se puede percibir sin pantalla, cómo darle significado físico y cómo mide la
+  balanza, por qué y para qué.
+- **Qué adoptamos:** cambiar la balanza por una sala de clases.
+  - La balanza repetía en un ángulo lo que la pantalla muestra con más precisión. Nadie lee un porcentaje
+    en 20° y no sabíamos justificar qué significaba ese ángulo. En la sala cada silla es una persona y se
+    cuenta.
+  - Lo que se percibe sin pantalla es una cantidad: cuántas de 30 sillas están moradas.
+  - El significado viene del lugar: la sala es donde ocurre lo que mide la visualización, y los colores
+    son los de la página.
+- **Cómo se ve en V2:** la balanza desaparece y aparece la sala con sillas y LED.
 
 ---
 
@@ -138,25 +146,18 @@ El detalle de fuentes y variables está en [`investigacion.md`](investigacion.md
 
 ## 6. R2 · Revisión entre pares
 
-- **Fecha / grupo que nos revisó:** 12/11/2026, Grupo 10. Nosotras revisamos al mismo grupo.
-- **Qué se discutió (lo que nos dijeron):**
-  - *Mensaje:* entendieron que la visualización sigue siendo la proporción de mujeres en las carreras
-    universitarias a lo largo de los años, a nivel país y por carrera.
-  - *Lo físico:* lo leyeron como una sala de clases donde cada silla tiene LED que representan la
-    distribución de hombres y mujeres según una categoría (región, carrera), y las luces cambian con lo que
-    muestra la página.
-  - *Usarlo:* basta con navegar por la página; el prototipo cambia solo.
-  - *Lo que funciona:* las mejoras de contraste de la página (achurados, colores) y la sala con luces
-    intercambiables, "clave para mostrar rápidamente las distribuciones".
-  - *Cambios que propusieron:* (1) un menú seleccionable en el celular, integrado al prototipo, a modo de
-    tótem informativo; (2) botones físicos o accesos rápidos para mostrar momentos históricos de los avances
-    de las mujeres en educación superior.
-- **Qué adoptamos:** el cambio 1. El teléfono pasó a ser el control de la selección (ver V3).
-- **Qué descartamos:** el cambio 2, los botones de hitos históricos, al menos en la maqueta. Lo dejamos fuera
-  de V3 y lo conversamos con el equipo docente en R3 (sección 8), que nos dijo que no hacía falta.
-- **Cómo se ve en V3 y V4:** el teléfono controla la sala desde V3. En V4 la selección pasa a una pizarra
-  en la maqueta (sección 9).
-- **Feedback que dimos al Grupo 10:** en la sección 11.
+- **Fecha / grupo:** 12/11/2026, Grupo 10. Nosotras revisamos al mismo grupo.
+- **Qué nos dijeron:**
+  - Entendieron el mensaje (proporción de mujeres por carrera y año) y leyeron la maqueta como una sala
+    donde las luces cambian con lo que muestra la página.
+  - Lo que funciona: el contraste de la página (achurados, colores) y las luces intercambiables, «clave
+    para mostrar rápidamente las distribuciones».
+  - Propusieron (1) un menú seleccionable en el celular, como tótem informativo, y (2) botones físicos con
+    momentos históricos de los avances de las mujeres en educación superior.
+- **Adoptamos** el 1: el teléfono pasó a elegir la selección (V3). **Descartamos** el 2 en la maqueta; en R3
+  el equipo docente nos dijo que no hacía falta.
+- **Cómo se ve:** el teléfono controla la sala desde V3. En V4 lo usa como lector de códigos (sección 9).
+- **Feedback que dimos al Grupo 10:** sección 11.
 
 ---
 
@@ -197,27 +198,17 @@ El detalle de fuentes y variables está en [`investigacion.md`](investigacion.md
 
 - **Fecha:** 17/11/2026
 - **Qué se discutió:**
-  - Quedaron sorprendidos con el avance. Hablamos de que nos complicamos bastante armando el prototipo, y
-    les gustó la idea.
-  - Les contamos nuestra idea de poner en la maqueta una pizarra con la carrera y un código ArUco, para que
-    la interacción con la sala no dependa tanto de la visualización en el computador. Les pareció buena.
-  - Preguntaron por qué morado y amarillo, y dijeron que eso no se entiende bien: sugirieron una leyenda.
-    También sugirieron poner, en alguna parte, la pregunta que dice qué se está viendo en la visualización.
-  - Conversamos si sería útil mostrar en el celular o en el computador el porcentaje de mujeres en cada
-    cambio de luces.
-  - Les contamos lo que propuso el Grupo 10 en R2 sobre hechos históricos. Respondieron que no era necesario:
-    ya hay mucha información, y en la maqueta podría marear más. Quizás sí en la visualización virtual.
-- **Qué decidimos:** para V4 vamos a hacer tres cosas.
-  1. Que el botón de play de la línea de tiempo vaya cambiando los LED según lo seleccionado, sea una
-     carrera, una región o el país.
-  2. "Cerrar" la sala de clases con una pizarra que lleve el nombre de lo que se está viendo (una carrera en
-     específico), y por el otro lado un código ArUco que se pueda mover para elegir el año y ver el
-     porcentaje o la distribución de mujeres y hombres.
-  3. Agregar una leyenda que diga que morado son mujeres y amarillo son hombres.
-- **Qué dejamos en evaluación:** la pregunta que explica qué se está viendo y el porcentaje en pantalla junto
-  con el cambio de luces. La pizarra con el nombre cubre parte de lo primero, y tenemos que ver si alcanza.
-- **Qué descartamos:** los hitos históricos en la maqueta. Podrían ir en la visualización del computador.
-- **Cómo se ve en V4:** ver sección 9.
+  - Les gustó el avance. Les contamos la idea de una pizarra con la carrera y un código ArUco en la maqueta,
+    para no depender tanto del computador. Les pareció buena.
+  - Preguntaron por qué morado y amarillo, y dijeron que no se entendía: sugirieron una leyenda y poner en
+    algún lugar la pregunta que explica qué se ve.
+  - Hablamos de mostrar el porcentaje junto a cada cambio de luces. Quedó en evaluación.
+  - Sobre los hitos históricos del Grupo 10 dijeron que no hacían falta en la maqueta: ya hay mucha
+    información y marearía. Quizás sí en la visualización del computador.
+- **Qué decidimos para V4:** que el Play de la línea de tiempo cambie los LED, cerrar la sala con una
+  pizarra con el nombre de la carrera y un código ArUco, y agregar la leyenda morado/amarillo.
+- **Qué descartamos:** los hitos históricos en la maqueta.
+- **Cómo se ve en V4:** sección 9.
 
 ---
 
@@ -226,27 +217,44 @@ El detalle de fuentes y variables está en [`investigacion.md`](investigacion.md
 | Campo | |
 |---|---|
 | **Versión / fecha** | V4 · 24/11/2026 |
-| **Commit / tag** | tag `v4` (commit `5e6dbda`) |
-| **Evidencia** | [Video en YouTube](https://youtu.be/y-Pe2T_EVhU) (sin copia local: el archivo es demasiado pesado para Git) |
+| **Commit / tag** | tag `v4` (commit `5e6dbda`, lector ArUco y conexión con el teléfono; la copia navegable de la página es `9d366b5`) |
+| **Evidencia** | [Página de V4](https://orianacrescio.github.io/proyecto_visualizacionE2/docs/evidencia/V4/pagina/) · [Video en YouTube](https://youtu.be/y-Pe2T_EVhU) · [enlaces de todas las versiones](evidencia/V4/README.md) (sin copia local del video: pesaba demasiado para Git) |
 
-**Qué cambia respecto a V3** (plan decidido en R3; falta construirlo)
-- Play en la línea de tiempo: los LED cambian año a año con lo que esté seleccionado.
-- Sala cerrada con una pizarra: de un lado el nombre de la carrera que se ve, del otro un código ArUco que
-  se mueve para elegir el año.
-- Leyenda: morado mujeres, amarillo hombres.
+**Qué cambió respecto a V3**
+- El Play de la línea de tiempo cambia los LED año a año con la región, el área o la carrera elegida.
+- La sala se cierra con una pizarra. Un lado lleva el nombre de la carrera y, por detrás, un código ArUco.
+- La maqueta lleva una leyenda: morado mujeres, amarillo hombres.
+- Lector ArUco en el teléfono (`pagina/lector.html`, con el detector en `servidor.py`): al enfocar el código
+  de una pizarra, la carrera se elige en la página y las luces se actualizan sin hacer clic. Hay 5 carreras
+  (IDs 0 a 4).
+- El QR de la página ahora abre ese lector, no el menú de selección. Sin servidor, la página oculta el QR y
+  avisa.
 
 **Por qué**
-- Con V3 las luces mostraban una foto fija de la selección. El mensaje de la visualización incluye el
-  tiempo (1984–2025 en regiones, 2007–2026 en carreras), y la maqueta no lo mostraba.
-- La pizarra y el ArUco salen de la pregunta de cómo interactuar con la sala sin mirar el computador. Es la
-  idea del QR por carrera de V2, ahora con un objeto que se maneja con la mano.
-- Los docentes no entendían por qué morado y amarillo. Una leyenda lo dice sin que haya que explicarlo.
+- Play: en la ronda con usuarios los tres esperaban que las luces siguieran al año (U1 05:00, U2 06:00, U3
+  04:15). Sin eso la sala era una foto fija, y el mensaje incluye el tiempo (1984–2025 y 2007–2026).
+- Leyenda: nadie sabía qué era cada color. U1 pensó en asistencia, U2 en asientos libres y ocupados. Es la
+  misma duda que tuvo el equipo docente en R3. Mantuvimos los colores porque son los de la página desde V2.
+- Pizarra: sin ella la sala no decía qué mostraba (U1 05:30, U2 07:30, U3 06:00).
+- ArUco: U3 preguntó cómo cambiar algo desde la maqueta sin mirar una pantalla (03:30). Con el código detrás
+  del nombre, lo que se lee en la pizarra es lo que la cámara elige.
+- Restricción técnica: el navegador solo da acceso a la cámara con HTTPS, por eso el servidor local usa
+  certificados de `mkcert` (ver README).
 
 **Qué se descartó**
-- Hitos históricos en la maqueta (ver R3).
+- ArUco para elegir el año, como dijimos en R3. En V4 el código identifica la carrera y el año se mueve
+  desde la página.
+- Hitos históricos en la maqueta (R3).
+- Elegir región o área con ArUco: solo hay 5 carreras. Regiones y áreas se siguen eligiendo en pantalla.
 
 **Balance del recorrido**
-- [Pendiente.]
+- Qué mejoró desde V1: pasamos de una balanza cuyo ángulo nadie podía leer a una sala donde el porcentaje
+  se cuenta, sigue el tiempo con el Play, dice qué muestra y se maneja con un objeto.
+- Qué no cambiamos: el sonido sigue solo en la página y los tres usuarios necesitaron la nota para
+  entenderlo. Tampoco tocamos la silla morada que recorre la sala en espera (`SalaLEDs.ino` es el de V3), y
+  U1 la leyó como una barra de carga.
+- Límites: V4 no se probó con usuarios (la única ronda fue sobre V3), el año no se elige con la mano y el
+  teléfono necesita `servidor.py` en la misma red Wi‑Fi.
 
 ---
 
@@ -254,41 +262,82 @@ El detalle de fuentes y variables está en [`investigacion.md`](investigacion.md
 
 | Ronda | Fecha | Versión | Participantes | Registro |
 |---|---|---|---|---|
-| 1 | [completar] | V3 | [completar] | [ronda_1.md](evaluacion_usuarios/ronda_1.md) |
+| 1 | 17 al 19/11/2026 | V3 | U1 Pablo Huidobro, U2 Carolina Pérez, U3 Alonso García | [ronda_1.md](evaluacion_usuarios/ronda_1.md) |
 
-**Ronda 1 (V3).** Thinking aloud de ~10 minutos con la sala y la página, sin explicarles nada. Hallazgos:
-- Color: [completar con lo observado, con cita y minuto.]
-- Contexto: [completar.]
-- Interacción: [completar.]
-- Sonido: [completar.]
-- Lo que funcionó: [completar.]
+**Ronda 1 (V3).** Thinking aloud de unos 10 minutos con la sala y la página, sin explicar nada. Hallazgos:
+- **Color:** sin leyenda en la maqueta confundieron el morado y el amarillo con asistencia o con asientos
+  libres y ocupados (U1 01:00 a 02:30, U2 00:45 a 03:40). Dedujeron el género recién al mirar la web o al
+  filtrar un área muy feminizada.
+- **Contexto:** la sala abierta y sin título depende de la pantalla para saber qué carrera o año muestra (U1
+  05:30, U2 07:30, U3 06:00).
+- **Interacción:** al apretar Play el año avanza en pantalla pero los LED quedan quietos (U1 05:00, U2 05:20,
+  U3 04:15). U3 buscó un control físico en la maqueta (03:30) y U1 no se atrevió a tocar las sillas (04:30).
+- **Sonido:** lo tomaron por adorno o efecto de la interfaz hasta leer la nota (U1 04:00, U2 06:45). U3 notó
+  el cambio proporcional de tono solo al barrer la serie rápido (05:00).
+- **Lo que funcionó:** leer la proporción en bloque sobre las 30 sillas («tres cuartos de la sala», U2; 6/30 =
+  20 %, U3) y la sincronización inmediata entre el teléfono, vía QR, y los LED (U3 02:00 a 02:40).
 
-**Efecto (V3 → V4):** [completar: qué cambio de V4 viene de esta ronda y cuál de R3.] Lo que no
-incorporamos, con su motivo, está en `ronda_1.md`.
+**Efecto (V3 → V4):** la leyenda y la pizarra con el nombre de la carrera vienen de R3 y de la confusión de
+colores y la falta de contexto de U1 a U3. El Play conectado a los LED responde a que la expectativa se
+rompía al animar la línea de tiempo. El código ArUco en la pizarra responde a la búsqueda de un control
+físico en la maqueta. No incorporamos un rediseño del sonido ni cambiamos la animación de espera;
+el detalle está en `ronda_1.md`.
+
+---|---|---|---|---|
+| 1 | 17 al 20/11/2026 | V3 | 3: Pablo Huidobro (universitario, otra carrera), Carolina Pérez (carrera humanista), Alonso García (ingeniería) | [ronda_1.md](evaluacion_usuarios/ronda_1.md) |
+
+**Ronda 1 (V3).** Thinking aloud de unos 10 minutos con la sala y la página, sin explicar nada. Hallazgos:
+- **Color:** nadie lo entendió sin leyenda. «¿Morado es… más gente?» (U1, 02:30), «¿El amarillo son puestos
+  vacíos y el morado ocupados?» (U2, 00:45).
+- **Contexto:** U1 pensó que era la asistencia (01:00). U2: «Si miro solo la maqueta no tengo idea de qué
+  carrera ni qué año está mostrando» (07:30).
+- **Interacción:** los tres esperaban que el Play moviera las luces. U1 no se atrevió a tocar las sillas
+  («parece frágil», 04:30) y U3 buscó cómo cambiar el año desde la maqueta (03:30).
+- **Sonido:** ninguno lo entendió sin la nota de la página. U3 dedujo que el tono sube con más mujeres
+  recién al barrer los años rápido (05:00).
+- **Lo que funcionó:** la sala se leyó como sala de clases en segundos y la cantidad se estimó bien: «tres
+  cuartos de la sala» (U2, 04:30), 6 de 30 igual a 20 % (U3, 02:40).
+
+**Efecto (V3 → V4):** la leyenda, la pizarra con el nombre y el Play conectado a los LED vienen de esta
+ronda y de R3, que lo pidió antes. El código ArUco viene de U3 y de R3. No incorporamos un rediseño del
+sonido ni cambiamos la animación de espera: priorizamos la legibilidad de la sala y la interacción con el
+tiempo. El detalle está en `ronda_1.md`.
 
 ---
 
 ## 11. Feedback al otro grupo (R2)
 
-**El proyecto evaluado:** Grupo 10. Su prototipo mide el salto de una persona con el celular sujeto a una tobillera y compara la altura y la
-velocidad con las que saltaría en otros planetas. Lo probamos el 12/11/2026. Se entra escaneando un QR con el
-teléfono, se conecta el sensor, se elige "saltar" y se ve el resultado en el computador.
+**El proyecto evaluado:** Grupo 10. Su prototipo mide el salto de una persona con el celular sujeto a una
+tobillera y compara la altura y la velocidad con las que saltaría en otros planetas. Lo probamos el
+12/11/2026: se entra escaneando un QR con el teléfono, se conecta el sensor, se elige «saltar» y el
+resultado aparece en el computador.
 
 **El feedback que dimos:**
 - Conservar la interacción del salto: vivirlo en el cuerpo y ver los saltos propios hace el mensaje más
   memorable, y entrega el dato de una persona concreta en vez de un promedio.
-- Cambiar el botón "saltar": hay que apretarlo y el análisis empieza a los 3 segundos, así que se aprieta muy
-  rápido, mirando el aparato del tobillo, y se cometen errores simples. Propusimos detectar el salto
+- Cambiar el botón «saltar»: hay que apretarlo y el análisis empieza a los 3 segundos, así que se aprieta
+  muy rápido, mirando el aparato del tobillo, y se cometen errores simples. Propusimos detectar el salto
   automáticamente.
-- Se pierde poder ver la altura en el celular y comparar con otros planetas sin pasar al computador, y no se
-  pueden ver todos los planetas a la vez con nuestro salto como referencia.
+- Se pierde poder ver la altura en el celular y comparar con otros planetas sin pasar al computador, y no
+  se pueden ver todos los planetas a la vez con nuestro salto como referencia.
 
 **Lo que nos llevamos para nuestro proyecto:**
-- [Completar: errores de ellos que reconocimos en el nuestro, ideas que adaptamos (citando al Grupo 10) y
-  decisiones nuestras que salieron confirmadas.]
+- Error reconocido: su botón «saltar» obligaba a mirar el aparato y fallaba la sincronización. En el nuestro
+  pasaba algo parecido: depender solo del computador desconectaba a la persona de la maqueta.
+- Idea adaptada: el teléfono, con QR, como interfaz portátil junto al objeto físico. El Grupo 10 nos lo
+  propuso en R2 y lo implementamos en V3.
+- Decisión confirmada: que el objeto sea una unidad fácil de dimensionar (30 sillas, una por estudiante)
+  hace que la brecha se entienda sin leer un gráfico.
 
 ---
 
 ## 12. Comentarios finales
 
-[Pendiente.]
+Empezamos con una balanza cuyo ángulo nadie podía leer y terminamos en una sala de 30 sillas que se cuenta.
+Esa fisicalización deja ver de un golpe de vista la segregación por área, con Educación y Salud llenas de
+morado y Tecnología y TIC casi vacías de él, algo que el promedio nacional de 53,3 % esconde.
+
+La parte digital está en GitHub Pages y el código en el repositorio, con tags `v1` a `v4`. La página
+publicada es estática: la sincronización con el teléfono y el lector ArUco necesitan `servidor.py` en el
+computador (ver README). Los videos de las cuatro versiones están en YouTube y V1 a V3 tienen además copia
+local.

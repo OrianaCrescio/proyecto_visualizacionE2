@@ -14,8 +14,8 @@
 | Sesión | Fecha | Participante | Perfil | Familiaridad con visualizaciones |
 |---|---|---|---|---|
 | U1 | 17/11/2026 | Pablo Huidobro | Estudiante universitario de una carrera no relacionada con visualización de datos | Media |
-| U2 | 19/11/2026 | Carolina Pérez | Estudiante universitaria de una carrera humanista | Baja |
-| U3 | 20/11/2026 | Alonso García | Estudiante de ingeniería | Alta |
+| U2 | 18/11/2026 | Carolina Pérez | Estudiante universitaria de una carrera humanista | Baja |
+| U3 | 19/11/2026 | Alonso García | Estudiante de ingeniería | Alta |
 
 ---
 
@@ -192,4 +192,4 @@ Conectar el botón Play de la línea de tiempo al envío serial hacia los LED, i
 | Al apretar Play en la línea de tiempo, el año avanza en pantalla pero las luces de la sala no cambian, perdiendo la evolución histórica. | U1 (05:00), U2 (05:20–06:00), U3 (04:15) | Sincronizar el botón Play de la línea de tiempo con el envío serial para actualizar los LED año a año. |
 | Toda la interacción ocurre en pantallas externas (computador/teléfono); los usuarios buscan manipular el año directamente desde la maqueta. | U1 (04:30), U2 (02:15), U3 (03:30) | Incorporar un código ArUco en el reverso de la pizarra de la maqueta para elegir el año físicamente. |
 
-**Lo que no hicimos:** Incorporar botones físicos de hitos históricos en la maqueta (sugerido en R2 y descartado tras R3, ya que recargaría la maqueta y distraería del dato principal) ni rediseñar el sonido en la maqueta física, priorizando resolver primero la legibilidad visual y la interacción temporal directa en V4.
+**Lo que no hicimos:** Incorporar botones físicos de hitos históricos en la maqueta (sugerido en R2 y descartado tras R3, ya que recargaría la maqueta y distraería del dato principal) ni rediseñar el sonido en la maqueta física, priorizando resolver primero la legibilidad visual y la interacción temporal directa en V4. En V4 el código ArUco quedó asociado a la carrera (detrás de la pizarra con su nombre), no al año: el año se sigue moviendo desde la página.
