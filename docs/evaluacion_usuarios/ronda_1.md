@@ -14,8 +14,8 @@
 | Sesión | Fecha | Participante | Perfil | Familiaridad con visualizaciones |
 |---|---|---|---|---|
 | U1 | 17/11/2026 | Pablo Huidobro | Estudiante universitario de una carrera no relacionada con visualización de datos | Media |
-| U2 | 18/11/2026 | Carolina Pérez | Estudiante universitaria de una carrera humanista | Baja |
-| U3 | 19/11/2026 | Alonso García | Estudiante de ingeniería | Alta |
+| U2 | 19/11/2026 | Carolina Pérez | Estudiante universitaria de una carrera humanista | Baja |
+| U3 | 20/11/2026 | Alonso García | Estudiante de ingeniería | Alta |
 
 ---
 
@@ -33,7 +33,7 @@
 | 01:30 |“Esto es sobre mujeres en la educación superior, ya. ¿Y las sillas qué tienen que ver?” |Lee el título en voz baja. Vuelve a mirar la maqueta. |
 | 02:00 |“Mmm, hay un mapa de Chile. A ver, si toco una región…” |Hace clic en el Maule en el mapa.|
 | 02:30 |“Ah, cambió. Hay más moradas. ¿Morado es… más gente?” |Mira alternando maqueta y pantalla, tres veces seguidas.|
-| 03:00 |Mira alternando maqueta y pantalla, tres veces seguidas. |Cuenta con el dedo las sillas moradas, en voz baja. |
+| 03:00 |“Seguro es que morado son las mujeres, porque la página es morada arriba. ¿Y las amarillas?”|Cuenta con el dedo las sillas moradas, en voz baja. |
 | 03:30 |“Son como diecisiete, no sé, ¿es el diecisiete por ciento?”|Cuenta de nuevo, se confunde, cuenta otra vez. |
 | 04:00 |“Esto del sonido… suena distinto cuando paso el mouse, no entiendo qué significa.”|Acerca la oreja al parlante del computador.|
 | 04:30 |“Ahora pensé que si toco las sillas pasa algo, pero no me atrevo, parece frágil.” |Estira la mano hacia una silla y la retira. |
@@ -75,7 +75,7 @@ Una leyenda visible, un texto que diga qué se está viendo, y que la animación
 
 ---
 
-## Sesión U2 · Carolina Pérez · 18/11/2026
+## Sesión U2 · Carolina Pérez · 19/11/2026
 
 **Foco:** Lectura de la sala sin leyenda, comprensión de la relación entre filtros web y maqueta, y respuesta al botón Play.
 
@@ -130,7 +130,7 @@ Agregar una leyenda física visible (morado = mujeres, amarillo = hombres), pone
 
 ---
 
-## Sesión U3 · Alonso García · 19/11/2026
+## Sesión U3 · Alonso García · 20/11/2026
 
 **Foco:** Lectura cuantitativa de las 30 sillas, flujo de control con teléfono/QR y expectativa de sincronización temporal en la maqueta.
 
@@ -192,4 +192,4 @@ Conectar el botón Play de la línea de tiempo al envío serial hacia los LED, i
 | Al apretar Play en la línea de tiempo, el año avanza en pantalla pero las luces de la sala no cambian, perdiendo la evolución histórica. | U1 (05:00), U2 (05:20–06:00), U3 (04:15) | Sincronizar el botón Play de la línea de tiempo con el envío serial para actualizar los LED año a año. |
 | Toda la interacción ocurre en pantallas externas (computador/teléfono); los usuarios buscan manipular el año directamente desde la maqueta. | U1 (04:30), U2 (02:15), U3 (03:30) | Incorporar un código ArUco en el reverso de la pizarra de la maqueta para elegir el año físicamente. |
 
-**Lo que no hicimos:** Incorporar botones físicos de hitos históricos en la maqueta (sugerido en R2 y descartado tras R3, ya que recargaría la maqueta y distraería del dato principal) ni rediseñar el sonido en la maqueta física, priorizando resolver primero la legibilidad visual y la interacción temporal directa en V4. El Play conectado a los LED, que sí planeamos para V4, no se construyó. En V4 el código ArUco quedó asociado a la carrera (detrás de la pizarra con su nombre), no al año: el año se sigue moviendo desde la página.
+**Lo que no hicimos:** Incorporar botones físicos de hitos históricos en la maqueta (sugerido en R2 y descartado tras R3, ya que recargaría la maqueta y distraería del dato principal) ni rediseñar el sonido en la maqueta física, priorizando resolver primero la legibilidad visual y la interacción temporal directa en V4.
