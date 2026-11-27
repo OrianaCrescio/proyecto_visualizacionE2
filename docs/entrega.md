@@ -170,9 +170,10 @@ uno dedujo qué codificaba al barrer la serie rápido: de momento ayuda, pero no
 | **Evidencia** | [Página de V3](https://orianacrescio.github.io/proyecto_visualizacionE2/docs/evidencia/V3/pagina/) · [Video en YouTube](https://youtu.be/eLr4qQB3CxE) · [copia local del video](evidencia/V3/V3_sala_leds_pagina_conectada.mp4) |
 
 **Qué cambió respecto a V2**
-- Se puede elegir región, área o carrera desde un teléfono: la página muestra un QR, el teléfono abre la
-  misma página en la red local y `servidor.py` sincroniza la selección entre los dispositivos.
-- La página suma selectores de región, área y carrera, que se usan desde el teléfono o desde el computador.
+- Control desde el teléfono: la página muestra un QR y `servidor.py` sincroniza la selección en la red local
+  (commit `0d0790f`). Tuvimos problemas con la conexión y no funcionó en R3, por eso el video no lo
+  muestra. Después sí funcionó: U3 lo usó en la ronda con usuarios.
+- Selectores de región, área y carrera en la página, para usar desde el teléfono o el computador.
 - El cableado se reorganizó: 4 protoboards, cada una con un chip 74HC595, en cadena desde tres pines del
   Arduino Leonardo. Cada silla tiene su salida; el mapa real está en `arduino/SalaLEDs/README_conexiones.md`.
 - Cuando no hay nada seleccionado, una silla morada recorre la sala. Así no se confunde el estado de espera
