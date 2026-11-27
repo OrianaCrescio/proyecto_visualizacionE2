@@ -178,8 +178,6 @@ uno dedujo qué codificaba al barrer la serie rápido: de momento ayuda, pero no
   Arduino Leonardo. Cada silla tiene su salida; el mapa real está en `arduino/SalaLEDs/README_conexiones.md`.
 - Cuando no hay nada seleccionado, una silla morada recorre la sala. Así no se confunde el estado de espera
   con un dato.
-- La página funciona también sin servidor (por ejemplo en GitHub Pages): oculta el QR y avisa que está en
-  modo sin servidor.
 
 **Por qué**
 - El teléfono como menú sale de R2 (cambio 1). Además, quien mira la sala puede elegir sin acercarse al
