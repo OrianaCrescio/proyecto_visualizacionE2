@@ -70,7 +70,7 @@ uno dedujo qué codificaba al barrer la serie rápido: de momento ayuda, pero no
 |---|---|
 | **Versión / fecha** | V1 · 31/10/2026 |
 | **Commit / tag** | tag `v1` (commit `6939953`) |
-| **Evidencia** | [Página de V1](https://orianacrescio.github.io/proyecto_visualizacionE2/docs/evidencia/V1/pagina/) · [Video en YouTube](https://youtu.be/1BPoA4RIL3A) · [copia local del video](evidencia/V1/V1_balanza_servomotor.mp4) · [cuaderno: la idea](evidencia/V1/V1_cuaderno_idea_balanza.jpg) · [cuaderno: boceto del prototipo](evidencia/V1/V1_cuaderno_boceto_prototipo.jpg) |
+| **Evidencia** | [Página de V1](https://orianacrescio.github.io/proyecto_visualizacionE2/docs/evidencia/V1/pagina/) · [Video en YouTube](https://youtu.be/1BPoA4RIL3A) · [copia local del video](evidencia/V1/V1_balanza_servomotor.mp4) · [Fotos](evidencia/V1/fotos/) · [cuaderno: la idea](evidencia/V1/fotos/V1_cuaderno_idea_balanza.jpg) · [cuaderno: boceto del prototipo](evidencia/V1/fotos/V1_cuaderno_boceto_prototipo.jpg) |
 
 **Decisiones iniciales**
 - Una balanza de género: un brazo de cartón sobre un soporte en forma de pirámide, con hombres en amarillo
@@ -116,7 +116,7 @@ uno dedujo qué codificaba al barrer la serie rápido: de momento ayuda, pero no
 |---|---|
 | **Versión / fecha** | V2 · 12/11/2026 |
 | **Commit / tag** | tag `v2` (commit `d7638f2`, el del video; la conexión a la maqueta es `b7ac553`) |
-| **Evidencia** | [Página de V2](https://orianacrescio.github.io/proyecto_visualizacionE2/docs/evidencia/V2/pagina/) · [Video en YouTube](https://youtu.be/et2raLcfQew) · [copia local del video](evidencia/V2/V2_sala_de_clases_leds.mp4) |
+| **Evidencia** | [Página de V2](https://orianacrescio.github.io/proyecto_visualizacionE2/docs/evidencia/V2/pagina/) · [Video en YouTube](https://youtu.be/et2raLcfQew) · [copia local del video](evidencia/V2/V2_sala_de_clases_leds.mp4) · [Fotos](evidencia/V2/fotos/) |
 
 **Qué cambió respecto a V1**
 - La balanza y el servomotor se reemplazan por una sala de cartón con 30 sillas. Cada silla es un cubo de
@@ -167,7 +167,7 @@ uno dedujo qué codificaba al barrer la serie rápido: de momento ayuda, pero no
 |---|---|
 | **Versión / fecha** | V3 · 17/11/2026 |
 | **Commit / tag** | tag `v3` (commit `8e280dc`, el de la evidencia; el control desde el teléfono es `0d0790f` y el cableado `381870f`) |
-| **Evidencia** | [Página de V3](https://orianacrescio.github.io/proyecto_visualizacionE2/docs/evidencia/V3/pagina/) · [Video en YouTube](https://youtu.be/eLr4qQB3CxE) · [copia local del video](evidencia/V3/V3_sala_leds_pagina_conectada.mp4) |
+| **Evidencia** | [Página de V3](https://orianacrescio.github.io/proyecto_visualizacionE2/docs/evidencia/V3/pagina/) · [Video en YouTube](https://youtu.be/eLr4qQB3CxE) · [copia local del video](evidencia/V3/V3_sala_leds_pagina_conectada.mp4) · [Fotos](evidencia/V3/fotos/) |
 
 **Qué cambió respecto a V2**
 - Control desde el teléfono: la página muestra un QR y `servidor.py` sincroniza la selección en la red local
@@ -217,7 +217,7 @@ uno dedujo qué codificaba al barrer la serie rápido: de momento ayuda, pero no
 |---|---|
 | **Versión / fecha** | V4 · 24/11/2026 |
 | **Commit / tag** | tag `v4` (commit `5e6dbda`, lector ArUco y conexión con el teléfono; la copia navegable de la página es `9d366b5`) |
-| **Evidencia** | [Página de V4](https://orianacrescio.github.io/proyecto_visualizacionE2/docs/evidencia/V4/pagina/) · [Video en YouTube](https://youtu.be/y-Pe2T_EVhU) · [enlaces de todas las versiones](evidencia/V4/README.md) (sin copia local del video: pesaba demasiado para Git) |
+| **Evidencia** | [Página de V4](https://orianacrescio.github.io/proyecto_visualizacionE2/docs/evidencia/V4/pagina/) · [Video en YouTube](https://youtu.be/y-Pe2T_EVhU) · [Fotos](evidencia/V4/fotos/) · [enlaces de todas las versiones](evidencia/V4/README.md) (sin copia local del video: pesaba demasiado para Git) |
 
 **Qué cambió respecto a V3**
 - La sala se cierra con una pizarra. Un lado lleva el nombre de la carrera y, por detrás, un código ArUco.

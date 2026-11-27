@@ -24,6 +24,7 @@ YouTube baja la definición de los videos. Para ver V1 a V3 con más nitidez con
 
 ## Página de V4
 
+- Fotos del prototipo: [`fotos/`](fotos/)
 - Copia navegable en este repositorio: [`pagina/`](pagina/)
 - En GitHub Pages: https://orianacrescio.github.io/proyecto_visualizacionE2/docs/evidencia/V4/pagina/
 - Documento de entrega: [`../../entrega.md`](../../entrega.md) (sección 9)
