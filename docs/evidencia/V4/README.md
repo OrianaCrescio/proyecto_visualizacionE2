@@ -8,8 +8,8 @@ Los videos de V1, V2 y V3 sí tienen copia local en sus carpetas, y también est
 
 - **V4 · demostración de la experiencia completa:** https://youtu.be/y-Pe2T_EVhU
 
-Muestra la sala con la pizarra y la leyenda, el lector ArUco en el teléfono eligiendo la carrera, y el Play
-de la línea de tiempo cambiando los LED con el sonido de la página.
+Muestra la sala con la pizarra y la leyenda, el lector ArUco en el teléfono eligiendo la carrera, y el sonido
+de la página.
 
 ## Videos de las versiones anteriores
 

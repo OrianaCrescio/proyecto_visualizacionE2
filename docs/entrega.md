@@ -205,7 +205,7 @@ uno dedujo qué codificaba al barrer la serie rápido: de momento ayuda, pero no
   - Hablamos de mostrar el porcentaje junto a cada cambio de luces. Quedó en evaluación.
   - Sobre los hitos históricos del Grupo 10 dijeron que no hacían falta en la maqueta: ya hay mucha
     información y marearía. Quizás sí en la visualización del computador.
-- **Qué decidimos para V4:** que el Play de la línea de tiempo cambie los LED, cerrar la sala con una
+- **Qué decidimos para V4:** que el Play de la línea de tiempo cambie los LED (no se construyó), cerrar la sala con una
   pizarra con el nombre de la carrera y un código ArUco, y agregar la leyenda morado/amarillo.
 - **Qué descartamos:** los hitos históricos en la maqueta.
 - **Cómo se ve en V4:** sección 9.
@@ -221,7 +221,6 @@ uno dedujo qué codificaba al barrer la serie rápido: de momento ayuda, pero no
 | **Evidencia** | [Página de V4](https://orianacrescio.github.io/proyecto_visualizacionE2/docs/evidencia/V4/pagina/) · [Video en YouTube](https://youtu.be/y-Pe2T_EVhU) · [enlaces de todas las versiones](evidencia/V4/README.md) (sin copia local del video: pesaba demasiado para Git) |
 
 **Qué cambió respecto a V3**
-- El Play de la línea de tiempo cambia los LED año a año con la región, el área o la carrera elegida.
 - La sala se cierra con una pizarra. Un lado lleva el nombre de la carrera y, por detrás, un código ArUco.
 - La maqueta lleva una leyenda: morado mujeres, amarillo hombres.
 - Lector ArUco en el teléfono (`pagina/lector.html`, con el detector en `servidor.py`): al enfocar el código
@@ -231,8 +230,6 @@ uno dedujo qué codificaba al barrer la serie rápido: de momento ayuda, pero no
   avisa.
 
 **Por qué**
-- Play: en la ronda con usuarios los tres esperaban que las luces siguieran al año (U1 05:00, U2 06:00, U3
-  04:15). Sin eso la sala era una foto fija, y el mensaje incluye el tiempo (1984–2025 y 2007–2026).
 - Leyenda: nadie sabía qué era cada color. U1 pensó en asistencia, U2 en asientos libres y ocupados. Es la
   misma duda que tuvo el equipo docente en R3. Mantuvimos los colores porque son los de la página desde V2.
 - Pizarra: sin ella la sala no decía qué mostraba (U1 05:30, U2 07:30, U3 06:00).
@@ -244,17 +241,20 @@ uno dedujo qué codificaba al barrer la serie rápido: de momento ayuda, pero no
 **Qué se descartó**
 - ArUco para elegir el año, como dijimos en R3. En V4 el código identifica la carrera y el año se mueve
   desde la página.
+- Que el Play de la línea de tiempo cambie los LED año a año (decidido en R3 y pedido por los tres usuarios):
+  no se construyó en V4. La sala sigue mostrando una foto fija de la selección y el tiempo solo se ve en
+  pantalla.
 - Hitos históricos en la maqueta (R3).
 - Elegir región o área con ArUco: solo hay 5 carreras. Regiones y áreas se siguen eligiendo en pantalla.
 
 **Balance del recorrido**
 - Qué mejoró desde V1: pasamos de una balanza cuyo ángulo nadie podía leer a una sala donde el porcentaje
-  se cuenta, sigue el tiempo con el Play, dice qué muestra y se maneja con un objeto.
+  se cuenta, dice qué muestra (pizarra y leyenda) y se maneja con un objeto (ArUco).
 - Qué no cambiamos: el sonido sigue solo en la página y los tres usuarios necesitaron la nota para
   entenderlo. Tampoco tocamos la silla morada que recorre la sala en espera (`SalaLEDs.ino` es el de V3), y
   U1 la leyó como una barra de carga.
-- Límites: V4 no se probó con usuarios (la única ronda fue sobre V3), el año no se elige con la mano y el
-  teléfono necesita `servidor.py` en la misma red Wi‑Fi.
+- Límites: las luces no siguen la línea de tiempo (el Play no las mueve), V4 no se probó con usuarios (la
+  única ronda fue sobre V3), el año no se elige con la mano y el teléfono necesita `servidor.py` en la misma red Wi‑Fi.
 
 ---
 
@@ -278,8 +278,8 @@ uno dedujo qué codificaba al barrer la serie rápido: de momento ayuda, pero no
   20 %, U3) y la sincronización inmediata entre el teléfono, vía QR, y los LED (U3 02:00 a 02:40).
 
 **Efecto (V3 → V4):** la leyenda y la pizarra con el nombre de la carrera vienen de R3 y de la confusión de
-colores y la falta de contexto de U1 a U3. El Play conectado a los LED responde a que la expectativa se
-rompía al animar la línea de tiempo. El código ArUco en la pizarra responde a la búsqueda de un control
+colores y la falta de contexto de U1 a U3. La expectativa que se rompía al apretar Play (los tres esperaban que las luces siguieran el año) no
+quedó resuelta en V4: es el principal hallazgo pendiente. El código ArUco en la pizarra responde a la búsqueda de un control
 físico en la maqueta. No incorporamos un rediseño del sonido ni cambiamos la animación de espera;
 el detalle está en `ronda_1.md`.
 
